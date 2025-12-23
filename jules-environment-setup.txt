@@ -1,0 +1,34 @@
+#!/bin/bash
+# Jules Environment Setup for Dioxus Apps
+# Save this as a GitHub Gist for easy access when starting new repos
+#
+# Usage: Provide this script to Jules when assigning tasks to repos
+# created from your Dioxus templates.
+
+set -e
+
+echo "=== Setting up Dioxus development environment ==="
+
+# Add wasm target for web builds
+echo "Adding wasm32-unknown-unknown target..."
+rustup target add wasm32-unknown-unknown
+
+# Install dioxus-cli
+echo "Installing dioxus-cli..."
+cargo install dioxus-cli
+
+# Install Tailwind CLI
+echo "Installing Tailwind CLI..."
+npm install -g @tailwindcss/cli
+
+# Verify installations
+echo ""
+echo "=== Verification ==="
+echo "Rust: $(rustc --version)"
+echo "Cargo: $(cargo --version)"
+echo "Dioxus CLI: $(dx --version)"
+echo "Node: $(node --version)"
+echo "Tailwind CLI: $(npx @tailwindcss/cli --version 2>/dev/null || echo 'installed')"
+
+echo ""
+echo "=== Environment ready! ==="
